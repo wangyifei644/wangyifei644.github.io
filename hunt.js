@@ -318,14 +318,15 @@
 
   function ending() {
     if (found.size !== total) return;
-    const body = start('letter','亲爱的，圣诞快乐。','写给找到最后一张相片的你');
+    const body = start('letter','圣诞快乐！','写给找到最后一张相片的你');
     const letter = el('article','hunt-letter');
-    letter.append(el('span','hunt-seal','♥'),
-      el('p','','把照片一张张藏进店里的时候，我一直在猜，你会先奔向那棵树，还是先去捧那杯热可可。'),
-      el('p','','你举起相机的时候，总能发现我错过的风景。这一次，换我按下快门。'),
-      el('p','','希望明年的相册里，还有很多很多张你。也记得给我留个位置，我们拍一张合影。'),
-      el('p','hunt-sign','想和你一起拍到老的人'));
-    body.append(letter,action('翻翻我们的小相册',() => album()));
+    letter.append(el('span','hunt-seal','✦'),
+      el('p','','地毯底下那张，本来是我最得意的藏法。藏完才发现，小人一进门就踩在上面了。'),
+      el('p','','你在树下比着两个耶，还翘着一只脚的那张，我一直很喜欢。明明看过好多次了，每次翻到，还是想多看你一眼。'),
+      el('p','','谢谢你来逛这间小店。柜台上那杯热可可喝不到，希望你今天能喝上一杯真的，多加两颗棉花糖。'),
+      el('p','','希望明年的相册里，还有很多很多张你。'),
+      el('p','hunt-sign','雪夜杂货铺的临时店主'));
+    body.append(letter,action('再翻翻相册',() => album()));
   }
 
   readSaved();
