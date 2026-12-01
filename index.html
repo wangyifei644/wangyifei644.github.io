@@ -1,75 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>Journey</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
-    <link rel="apple-touch-icon" sizes="180x180" href="readme_img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="readme_img/favicon//favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="readme_img/favicon//favicon-16x16.png">
-    <link rel="manifest" href="readme_img/favicon//site.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#193c34">
+<title>雪夜杂货铺 · 圣诞寻相记</title>
+<meta name="description" content="走进雪夜的小店，在角落里找回十张相片和留给你的圣诞彩蛋。">
+<link rel="icon" href="assets/shop-sign.png">
+<link rel="stylesheet" href="snow-night.css">
+<link rel="stylesheet" href="walk.css">
+<link rel="stylesheet" href="atmosphere.css">
+<link rel="stylesheet" href="hunt.css">
+<script type="application/json" id="initial-photos">[{"src":"assets/portrait-01.jpg","title":"圣诞灯下的你","note":"这张放在第一页。红色和金色的灯球都亮着，我第一眼看到的还是你。"},{"src":"assets/portrait-02.jpg","title":"镜子里的摄影师","note":"喜欢这张自拍。平时举起手机找角度的你，也被好好地留在了照片里。"},{"src":"assets/portrait-03.jpg","title":"树下的两个耶","note":"一个耶还不够，你比了两个，还翘起了一只脚。"},{"src":"assets/portrait-04.jpg","title":"镜子里的小星光","note":"喜欢你这身黑色，尤其是袖口那些细细的闪光。"},{"src":"assets/portrait-05.jpg","title":"灯塔旁的摄影师","note":"好想看看你的小相机里拍到了什么。也想让你看看，你低头按快门的样子。"},{"src":"assets/portrait-06.jpg","title":"铁塔下的蝴蝶结","note":"仔细看才发现，肩上的黑蝴蝶结，在袜子上还有一对小小的呼应。你连这些细节都搭好了。"},{"src":"assets/portrait-07.jpg","title":"海边晒会儿太阳","note":"你戴着墨镜坐在海边。我也想在旁边坐一会儿，陪你晒晒太阳。"},{"src":"assets/portrait-08.jpg","title":"花树下的悄悄话","note":"你把头发轻轻拢到耳边。要是我站在旁边，大概会小声说一句：明年花开，我们再来拍一张吧。"},{"src":"assets/portrait-09.jpg","title":"柳枝给你当相框","note":"柳枝刚好垂在你两边。下次来这儿，我们也挑一条小船，去看看从湖上拍回来是什么样子。"},{"src":"assets/portrait-10.jpg","title":"角楼边的明信片","note":"水里倒映着角楼，你正抬手把头发别到耳后。这张想洗成明信片，收件人就写你。"}]</script>
+<script defer src="snow-night.js"></script>
+<script defer src="walk.js"></script>
+<script defer src="hunt.js"></script>
 </head>
-<body>
-    <canvas id="heartCanvas"></canvas>
+<body class="snow-night">
+<header class="masthead"><div class="page-width mast-inner">
+  <div class="brand"><img src="assets/shop-sign.png" width="48" height="48" alt=""><div><strong>雪夜杂货铺</strong><span>SNOWFALL GENERAL STORE</span></div></div>
+  <nav aria-label="游戏工具">
+    <button type="button" id="sound-switch" aria-label="开启游戏音效" aria-pressed="false" title="开启游戏音效"><span class="sound-glyph" aria-hidden="true">♪</span><span class="sound-label">音效关</span></button>
+    <button type="button" data-hunt-album><i class="camera-icon" aria-hidden="true"></i><span>我的相册</span></button>
+  </nav>
+</div></header>
 
-    <nav>
-        <div class="container">
-            <h1>成长的旅程</h1>
-        </div>
-    </nav>
+<main class="page-width game-shell">
+  <div class="game-intro">
+    <div class="intro-titles"><div class="chapter"><span aria-hidden="true">✦</span> CHRISTMAS EVE</div><h1>圣诞寻相记</h1></div>
+    <p>我把十张相片藏进了这间小店。<br>今晚，换你来找我镜头里的你。</p>
+  </div>
 
-    <main>
-        <section id="name">
-            <h2>Photo Wall of WYF</h2> <!--**Name**-->
-        </section>
+  <div class="game-layout">
+    <section class="arcade" aria-label="可探索的杂货铺">
+      <div class="arcade-title"><strong><i class="live-light"></i> 店内探索</strong><span aria-hidden="true">❄</span><span class="scene-time">12 / 24 <i>·</i> 21:30</span></div>
+      <div class="map-frame"><div id="walk-map" tabindex="0" aria-label="雪夜杂货铺地图，点击或用方向键走动，靠近物件按回车探索" aria-describedby="controls-text"><img class="map-art" src="assets/snow-shop.png" alt="像素小店里挂着彩灯，圣诞树、热可可和礼物分布在木地板四周。" draggable="false"><div class="shop-weather" aria-hidden="true"><span class="window-snow"></span><span class="cocoa-steam"></span><span class="tree-lights"></span></div></div></div>
+      <div class="game-status"><span class="speech-glyph" aria-hidden="true">▸</span><span id="walk-status" role="status">点一下地板，走进小店。</span></div>
+    </section>
 
-        <section id="timer">
-            <audio id="bgm" src="music/music1.mp3" controls></audio>
-            <p>我们已经相识</p>
-            <h2><span id="loveDays">0</span> 天</h2>
-        </section>
-
-        <section id="dates">
-            <div class="date-item">
-                <p>2001.04.14</p> <!--**Birthday**-->
-                <span>他的生日</span>
-            </div>
-            <div class="date-item">
-                <p>2006.04.04</p> <!--**Birthday**-->
-                <span>她的生日</span>
-            </div>
-            <div class="date-item">
-                <p>2025.03.17</p> <!--**Love date**-->
-                <span>相识纪念日</span>
-            </div>
-        </section>
-
-        <section id="year2026">
-            <button id="year2026Btn" class="year-button">查看 2026</button>
-        </section>
-
-        <section id="gallery">
-        </section>
-    </main>
-
-    <!-- <footer>
-        <div class="container">
-            <p>&copy; Written by <a href="https://github.com/liaoyanqing666/" target="_blank">liaoyanqing666</a>. Project at: <a href="https://github.com/liaoyanqing666/Photo_Wall" target="_blank">Photo_Wall</a>.</p>
-        </div>
-    </footer> -->
-
-    <div id="popup">
-        <span id="closeBtn">&times;</span>
-        <p id="imgDate"></p>
-        <img id="popupImg" src="" alt="Large Image">
-    </div>
-
-    <div id="leftArrow" class="arrow">❮</div>
-    <div id="rightArrow" class="arrow">❯</div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/exif-js/2.3.0/exif.min.js"></script>
-    <script src="script.js"></script>
-    <script src="hearts.js"></script>
-</body>
-</html>
+    <aside class="fieldnotes" aria-label="寻相手记">
+      <div class="log-book"><div class="binder" aria-hidden="true"><i></i><i></i></div>
+        <div class="log-title"><span class="log-en">FIELD NOTES</span><span class="log-star" aria-hidden="true">✳</span></div>
+        <h2>寻相手记</h2>
+        <div class="roll-count"><span>已收集相片</span><strong data-hunt-count>00 / 10</strong></div>
+        <button class="film-roll" type="button" data-hunt-album aria-label="翻看寻相相册"><span id="film-cells" aria-hidden="true"></span></button>
+        <div class="pencil-rule"></div>
+        <h3><span class="clue-icon" aria-hidden="true">✧</span> 藏在店里的线索</h3>
+        <p id="hunt-clue" aria-live="polite">树上的灯亮着，枝叶间好像夹着什么。</p>
+        <button type="button" class="hint-button" data-hunt-hint><span aria-hidden="true">⌖</span> 给我一点提示</button>
+      </div>
+      <div class="keeper-note">
+        <figure class="shop-snap"><img src="assets/shop-scene.jpg" alt="窗边翻着照片的女孩"><figcaption>Christmas Eve</figcaption></figure>
+        <div><h3>店主的小纸条</h3><p>找齐以后，<br>有封信想给你。</p><span class="hand-heart" aria-hidden="true">♡</span></div>
+      </div>
+    </aside>
+  </div>
+  <footer class="control-strip" id="controls-text"><span><i class="cursor-icon" aria-hidden="true">↖</i> 点地板走动，点物件翻找</span><span class="key-guide"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> 移动 <kbd>↵</kbd> 探索</span></footer>
+</main>
+</body></html>

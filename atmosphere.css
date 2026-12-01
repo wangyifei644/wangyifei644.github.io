@@ -1,0 +1,99 @@
+/* All features follow the 480 × 320 painted room as the map scales. */
+.shop-weather {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: inline-size;
+}
+.shop-weather, .shop-weather * { pointer-events: none; }
+.shop-weather > span, .shop-weather > span::before, .shop-weather > span::after { position: absolute; display: block; }
+.shop-weather > span::before, .shop-weather > span::after { content: ""; }
+
+.shop-weather .window-snow {
+  left: 42.5%;
+  top: 7.5%;
+  width: 15%;
+  height: 17.5%;
+  overflow: hidden;
+  /* The two crossbars of the wooden sash stay in front of the snow. */
+  mask: linear-gradient(black 0 0) left top / 46% 47%,
+        linear-gradient(black 0 0) right top / 49% 47%,
+        linear-gradient(black 0 0) left bottom / 46% 46%,
+        linear-gradient(black 0 0) right bottom / 49% 46%;
+  mask-repeat: no-repeat;
+}
+.window-snow::before, .window-snow::after {
+  inset: -60% -18% -10%;
+  background-image:
+    radial-gradient(circle at 12% 13%, #fff1cd 0 .16cqw, transparent .24cqw),
+    radial-gradient(circle at 42% 78%, #ebeedd 0 .12cqw, transparent .21cqw),
+    radial-gradient(circle at 83% 42%, #e4f1e9 0 .19cqw, transparent .27cqw),
+    radial-gradient(circle at 65% 93%, #c4dbdb 0 .12cqw, transparent .2cqw);
+  background-size: 7.5cqw 5cqw;
+  animation: shop-snowfall 3.8s linear infinite;
+}
+.window-snow::after {
+  left: -30%; right: 0;
+  opacity: .64;
+  animation-duration: 6.1s;
+  animation-delay: -3s;
+}
+@keyframes shop-snowfall {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(.35cqw,2.5cqw); }
+  100% { transform: translate(0,5cqw); }
+}
+
+.shop-weather .cocoa-steam {
+  left: 10.4%;
+  top: 40.75%;
+  width: 2.7%;
+  height: 5.1%;
+}
+.cocoa-steam::before, .cocoa-steam::after {
+  bottom: 0;
+  left: 5%;
+  width: 47%;
+  height: 69%;
+  background: #ffedca;
+  clip-path: polygon(5% 0,40% 0,40% 23%,72% 23%,72% 41%,100% 41%,100% 66%,52% 66%,52% 100%,26% 100%,26% 57%,65% 57%,65% 45%,31% 45%,31% 28%,5% 28%);
+  animation: shop-steam-rise 2.9s ease-out infinite;
+}
+.cocoa-steam::after {
+  left: 59%;
+  width: 37%;
+  height: 56%;
+  animation-delay: -1.4s;
+}
+@keyframes shop-steam-rise {
+  0% { opacity: 0; transform: translate(0,12%) scaleY(.75); }
+  26% { opacity: .72; }
+  58% { opacity: .51; transform: translate(12%,-20%) scaleY(.95); }
+  100% { opacity: 0; transform: translate(-16%,-67%) scaleY(1.1); }
+}
+
+.shop-weather .tree-lights, .tree-lights::before, .tree-lights::after { inset: 0; }
+.tree-lights::before {
+  background:
+    radial-gradient(circle at 14.25% 4.9%, #fff4c1 0 .24cqw, #ffd66e99 .48cqw, transparent 1.6cqw),
+    radial-gradient(circle at 11.2% 16.7%, #fff1b4 0 .17cqw, #ffc7797d .44cqw, transparent 1cqw),
+    radial-gradient(circle at 17.6% 21.6%, #fff0a1 0 .19cqw, #f6c05b66 .45cqw, transparent .97cqw),
+    radial-gradient(circle at 13.7% 29.7%, #ffe1a1 0 .22cqw, #ffc5797d .55cqw, transparent 1.2cqw);
+  animation: shop-bulb-wink 3.1s ease-in-out infinite alternate;
+}
+.tree-lights::after {
+  background:
+    radial-gradient(circle at 15% 23.2%, #ffcfaa 0 .17cqw, #ff977b7d .46cqw, transparent 1.2cqw),
+    radial-gradient(circle at 10.8% 28%, #ffda95 0 .17cqw, #ffba7f7d .44cqw, transparent 1cqw),
+    radial-gradient(circle at 19% 27.7%, #fcf1cd 0 .16cqw, #ffd66e7d .48cqw, transparent 1.1cqw);
+  animation: shop-bulb-wink 2.4s -1.1s ease-in-out infinite alternate-reverse;
+}
+@keyframes shop-bulb-wink { 0%,12% { opacity: .1; } 70%,100% { opacity: .93; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-weather > span::before, .shop-weather > span::after { animation: none; }
+  .window-snow, .cocoa-steam { opacity: 0; }
+  .tree-lights { opacity: .5; }
+}
