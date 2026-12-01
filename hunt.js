@@ -2,7 +2,6 @@
   'use strict';
 
   const photos = JSON.parse(document.getElementById('initial-photos').textContent);
-  const storageKey = 'holly-mart:christmas-photo-hunt:v1';
   const stashes = [
     { prop: '圣诞树', photo: 0, clue: '最高的那颗星星下，松针间夹着一小块白边。', line: '最低的树枝垂得有点沉，好像挂了两份礼物。', act: '摇一摇树枝', mark: '松枝上的第一颗星', effect: 'snow', colors: ['#234b42','#3a8260','#89bd77','#f9d578','#bb5052'], art: ['.....4.....','....444....','.....2.....','....232....','...22232...','....222....','...25232...','..2222222..','...22232...','..2325222..','.222222222.','....11.....','....11.....'] },
     { prop: '小铜铃', photo: 1, clue: '货架上有一样东西，风一吹就会唱歌。', line: '铃舌旁边藏着一个小纸卷，摇一摇就能听见它。', act: '轻轻摇铃', mark: '叮咚，拍照啦', effect: 'swing', colors: ['#684a3b','#bc8445','#e0ac56','#ffdc81','#f3ae95'], art: ['....111....','...13431...','....131....','...23432...','..2344332..','..2433332..','..2433332..','.234333332.','.234333332.','12333333321','.444444444.','....22.....','....11.....'] },
@@ -24,14 +23,6 @@
   let entryFocus = null;
   let clueIndex = -1;
   let dialogState = '';
-
-  function absorb(saved) {
-    if (Array.isArray(saved)) saved.filter(valid).forEach(i => found.add(i));
-  }
-
-  function readSaved() {
-    try { absorb(JSON.parse(localStorage.getItem(storageKey))); } catch { /* Plays in memory when storage is unavailable. */ }
-  }
 
   function progress() {
     const count = two(found.size) + ' / ' + two(total);
@@ -239,9 +230,7 @@
       window.dispatchEvent(new CustomEvent('shop:unwrap', {detail:{index:i}}));
       pending = window.setTimeout(() => {
         if (!dialog.open || dialogState !== 'stash') return;
-        readSaved();
         found.add(i);
-        try { localStorage.setItem(storageKey, JSON.stringify([...found])); } catch { /* In-memory collection remains playable. */ }
         progress();
         setClue(found.size === total ? '十张相片都找到了。你的信，也到了。' : '又一张相片收好了。想要线索的话，可以再翻一张提示。');
         photoView(i, 'discovery');
@@ -329,23 +318,12 @@
     body.append(letter,action('再翻翻相册',() => album()));
   }
 
-  readSaved();
   window.addEventListener('shop:inspect', e => {
     const i = e.detail?.index;
     if (!valid(i) || dialog.open) return;
     if (found.has(i)) photoView(i,'revisit'); else stashView(i);
   });
-  window.addEventListener('storage', e => {
-    if (e.key !== storageKey) return;
-    readSaved(); progress();
-    if (dialog.open && dialogState === 'album') album();
-  });
   document.querySelectorAll('[data-hunt-album]').forEach(button => button.addEventListener('click', () => album()));
   document.querySelectorAll('[data-hunt-hint]').forEach(button => button.addEventListener('click', hint));
   progress();
-  if (found.size === total) {
-    setClue('十张都在口袋里了。打开相册，还可以再读一遍来信。');
-  } else if (found.size > 0) {
-    setClue(stashes[stashes.findIndex((_,i) => !found.has(i))].clue);
-  }
 })();
