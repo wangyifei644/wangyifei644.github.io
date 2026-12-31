@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101f61">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>交换未来 · 写给我们的 2027</title>
+<link rel="icon" href="../readme_img/favicon/favicon-32x32.png">
+<link rel="preload" href="night.webp" as="image">
+<link rel="preload" href="brush.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="sky.css">
+<link rel="stylesheet" href="paper.css">
+<script defer src="letters.js"></script>
+<script defer src="keepsake.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<main>
+<section id="cover">
+<button class="help" id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.1-1.5 2.3M12 16v.2"/></svg>怎么玩</button>
+<header>
+<div class="years">2026 <span>♡</span> 2027</div>
+<h1>交换未来<svg viewBox="0 0 50 40" aria-hidden="true"><path d="M8 34C-5 4 11-3 18 16C30-10 54 2 8 34M26 30l12-6M30 35l9-1"/></svg></h1>
+<p id="subtitle">写下三个愿望，和你一起慢慢实现</p>
+</header>
+<div class="actions">
+<button id="start" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 21 5-1L21 7a2.9 2.9 0 0 0-4-4L4 16l-1 5Zm11-15 4 4M4 16l4 4M13 21h8"/></svg><span>写下我的愿望</span></button>
+<div id="countdown"></div>
+</div>
+</section>
+<section class="paper" id="write" hidden>
+<button class="back" id="back">← 返回</button>
+<small>TO US · 2027</small>
+<h2>写下我的愿望</h2>
+<p id="hint">新的一年，最想和你一起做的三件事。</p>
+<form autocomplete="off">
+<label>你的昵称<input id="name" placeholder="留个署名吧（选填）"></label>
+<label>愿望 01<output>0 / 48</output><textarea id="wish1" rows="2" required placeholder="想和你一起去的地方…"></textarea></label>
+<label>愿望 02<output>0 / 48</output><textarea id="wish2" rows="2" required placeholder="想一起尝试的新鲜事…"></textarea></label>
+<label>愿望 03<output>0 / 48</output><textarea id="wish3" rows="2" required placeholder="想和你过的平凡一天…"></textarea></label>
+<p id="error" role="alert"></p>
+<button class="primary" id="seal">封好这封信</button>
+</form>
+</section>
+<section class="paper" id="result" hidden>
+<small>WITH LOVE · 2027</small>
+<h2 id="heading"></h2>
+<p id="summary"></p>
+<div id="letters"></div>
+<button class="primary" id="copy">复制愿望链接</button>
+<p id="status" role="status"></p>
+<button class="link" id="save">保存纪念长图</button>
+<button class="link" id="edit">修改我的愿望</button>
+<button class="link" id="home">回到封面</button>
+</section>
+</main>
+<dialog id="modal">
+<div id="guide" hidden>
+<h2>交换未来</h2>
+<p>① 写下新的一年想一起做的三件事。</p>
+<p>② 封好信，把复制的链接发给对方。</p>
+<p>③ 对方打开链接，写完回信就能拆开两封信。把新的链接发回来，你们就都能看到六个愿望了。</p>
+<p>约好零点一起拆信，保存长图，下次跨年再一起看。</p>
+<p>完整链接里有愿望，请只发给彼此。</p>
+</div>
+<div id="poster" hidden>
+<p>长按图片保存，明年再一起翻开。</p>
+<img id="keepsake" alt="我们的六个新年愿望">
+<a id="download" download="交换未来2027.png">下载图片</a>
+</div>
+<div id="manual" hidden>
+<p>请长按全选，复制完整链接发给对方。</p>
+<textarea aria-label="完整链接" readonly rows="4" id="url"></textarea>
+</div>
+<button class="link" id="close">关闭</button>
+</dialog>
+</body>
+</html>
